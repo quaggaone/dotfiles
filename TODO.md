@@ -6,4 +6,5 @@
 - [ ] sketchybar: fix that the battery indicator no longer shows the icon (only shows percentage)
 - [ ] tmux: install and set up tmux; launch processes like sketchybar inside them (enables viewing of the log)
 - [ ] represent karabiner config using typescript generator (eg. to easily add new apps to the exception handling)
+- [ ] aerospace: exclude quicklook from being tied to a space. sometimes it gets recognized as a proper window which it’s not.
 
