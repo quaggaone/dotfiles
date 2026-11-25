@@ -1,22 +1,10 @@
 { config, lib, pkgs, username, ... }:
 
 let
-  obsidianCert = ../obsidian/local-api-ca.pem;
-  obsidianUrl = "https://127.0.0.1:27124/mcp/";
-  tokenPath = config.sops.secrets.obsidian-local-api-key.path;
+  inherit (config.obsidian.mcp) tokenPath;
 
-  # One definition for both clients. Claude Desktop only validates stdio
-  # entries, so it needs the bridge; Claude Code could speak HTTP natively
-  # but has no per-entry way to trust the plugin's self-signed CA, and the
-  # bridge's env block does. Same shape everywhere beats two mechanisms.
-  #
-  # Pinned to @latest by choice: upstream moves fast, so a connector that
-  # breaks with no config change on this side is an upstream change.
-  servers.obsidian = {
-    command = "npx";
-    args = [ "-y" "mcp-remote@latest" obsidianUrl "--transport" "http-only" "--header" "Authorization: Bearer @TOKEN@" ];
-    env.NODE_EXTRA_CA_CERTS = "${obsidianCert}";
-  };
+  # One definition for Claude Code and Claude Desktop.
+  servers.obsidian = config.obsidian.mcp.server;
 
   # Keys this module owns in mcpServers. Deleted before the declared set is
   # written back, so dropping a server here actually removes it from the

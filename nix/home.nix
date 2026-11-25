@@ -1,20 +1,14 @@
 { pkgs, username, ... }:
 
 {
-  imports = [ ./claude ];
+  imports = [ ./obsidian ./claude ./chatgpt ];
 
   home.username = username;
   home.homeDirectory = "/Users/${username}";
 
   home.packages = [ pkgs.git ];
 
-  sops = {
-    age.keyFile = "/Users/${username}/.config/sops/age/keys.txt";
-    secrets.obsidian-local-api-key = {
-      sopsFile = ./secrets/obsidian.yaml;
-      key = "api-key";
-    };
-  };
+  sops.age.keyFile = "/Users/${username}/.config/sops/age/keys.txt";
 
   home.stateVersion = "26.05";
 }

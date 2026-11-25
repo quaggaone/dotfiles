@@ -28,12 +28,12 @@
     in
     {
       # nix run .#obsidian-connector-health
+      # cert, url and tokenPath are read from the evaluated home-manager
+      # config, so the check tests exactly what activation writes.
       packages.${system}.obsidian-connector-health =
         import ./nix/claude/obsidian-health.nix {
           pkgs = nixpkgs.legacyPackages.${system};
-          cert = ./nix/obsidian/local-api-ca.pem;
-          url = "https://127.0.0.1:27124/mcp/";
-          tokenPath = "/Users/${username}/.config/sops-nix/secrets/obsidian-local-api-key";
+          inherit (self.darwinConfigurations.${hostname}.config.home-manager.users.${username}.obsidian.mcp) cert url tokenPath;
         };
 
       # Keyed by hostname: darwin-rebuild resolves the attribute from the
